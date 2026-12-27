@@ -1,0 +1,44 @@
+test_duplicate_rejected (test_dp_optimizer.TestDPCore.test_duplicate_rejected) ... ok
+test_empty_batch_noise_and_accounting (test_dp_optimizer.TestDPCore.test_empty_batch_noise_and_accounting) ... ok
+test_fixed_hu_transform (test_dp_optimizer.TestDPCore.test_fixed_hu_transform) ... ok
+test_joint_clipping (test_dp_optimizer.TestDPCore.test_joint_clipping) ... ok
+test_noise_scale_and_fixed_denominator (test_dp_optimizer.TestDPCore.test_noise_scale_and_fixed_denominator) ... ok
+test_nonempty_step_accounted_once (test_dp_optimizer.TestDPCore.test_nonempty_step_accounted_once) ... ok
+test_per_scan_clipping_not_batch_clipping (test_dp_optimizer.TestDPCore.test_per_scan_clipping_not_batch_clipping) ... ok
+test_poisson_no_duplicates_and_empty_allowed (test_dp_optimizer.TestDPCore.test_poisson_no_duplicates_and_empty_allowed) ... ok
+test_small_gradient_unchanged (test_dp_optimizer.TestDPCore.test_small_gradient_unchanged) ... ok
+test_explicit_clip_forwarding (test_final_experiments.NewTests.test_explicit_clip_forwarding) ... ok
+test_freeze_last_head (test_final_experiments.NewTests.test_freeze_last_head) ... ok
+test_noise_scales_with_clip (test_final_experiments.NewTests.test_noise_scales_with_clip) ... ok
+test_only_head_updated (test_final_experiments.NewTests.test_only_head_updated) ... ok
+test_public_disjoint (test_final_experiments.NewTests.test_public_disjoint) ... ok
+test_fixed_schedule (test_frozen_partitions.TestFrozenPartitions.test_fixed_schedule) ... ok
+test_mia_mismatch_rejected (test_frozen_partitions.TestFrozenPartitions.test_mia_mismatch_rejected) ... ok
+test_overlap_rejected (test_frozen_partitions.TestFrozenPartitions.test_overlap_rejected) ... ok
+test_source_change_rejected (test_frozen_partitions.TestFrozenPartitions.test_source_change_rejected) ... ok
+test_valid_frozen_partitions (test_frozen_partitions.TestFrozenPartitions.test_valid_frozen_partitions) ... ok
+test_all_empty_ground_truth_not_scored (test_liver_logic.LiverLogicTests.test_all_empty_ground_truth_not_scored) ... ok
+test_dice_empty_prediction (test_liver_logic.LiverLogicTests.test_dice_empty_prediction) ... ok
+test_present_and_absent_validation_liver (test_liver_logic.LiverLogicTests.test_present_and_absent_validation_liver) ... ok
+test_rejects_bad_label_map (test_liver_logic.LiverLogicTests.test_rejects_bad_label_map) ... ok
+test_relabel_only_liver_to_one (test_liver_logic.LiverLogicTests.test_relabel_only_liver_to_one) ... ok
+test_selects_liver_by_name_not_guessed_label (test_liver_logic.LiverLogicTests.test_selects_liver_by_name_not_guessed_label) ... ok
+test_empty_batch_no_patches (test_multipatch.MultiPatchTests.test_empty_batch_no_patches) ... ok
+test_invalid_k (test_multipatch.MultiPatchTests.test_invalid_k) ... ok
+test_k1_exact_compatibility (test_multipatch.MultiPatchTests.test_k1_exact_compatibility) ... ok
+test_mean_before_clipping_not_patch_clipping (test_multipatch.MultiPatchTests.test_mean_before_clipping_not_patch_clipping) ... ok
+test_mean_gradient_matches_arithmetic (test_multipatch.MultiPatchTests.test_mean_gradient_matches_arithmetic) ... ok
+test_one_accountant_step_and_fixed_noise (test_multipatch.MultiPatchTests.test_one_accountant_step_and_fixed_noise) ... ok
+test_separate_frozen_protocol (test_multipatch.MultiPatchTests.test_separate_frozen_protocol) ... ok
+test_overlap_rejected (test_scaling.ScalingTests.test_overlap_rejected) ... ok
+test_q_propagates_to_sampling_and_accountant (test_scaling.ScalingTests.test_q_propagates_to_sampling_and_accountant) ... ok
+test_tampered_scan_rejected (test_scaling.ScalingTests.test_tampered_scan_rejected) ... ok
+test_valid_and_frozen_hashes (test_scaling.ScalingTests.test_valid_and_frozen_hashes) ... ok
+test_schedule_rejects_overrun (test_schedule.ScheduleTests.test_schedule_rejects_overrun) ... ok
+test_segmented_lr_schedule (test_schedule.ScheduleTests.test_segmented_lr_schedule) ... ok
+test_unused_parameter_zero_before_clipping_and_noised (test_unused_parameter.TestUnusedParameter.test_unused_parameter_zero_before_clipping_and_noised) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 0.772s
+
+OK

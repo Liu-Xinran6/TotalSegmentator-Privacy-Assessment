@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pth
+*.pt
+*.npz
+*.nii*
+per_scan_scores.csv
+trained_on.json
+protocol.json
+*.log
+.env
+.venv/

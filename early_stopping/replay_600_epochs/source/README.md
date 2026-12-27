@@ -1,0 +1,1 @@
+The 15 original files in this directory were copied byte-for-byte from the submitted HPC aggregate ZIP. No private inputs are included. The original analysis scripts rely on separately authorized HPC resources. This README is an added provenance note.

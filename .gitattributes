@@ -1,0 +1,3 @@
+# Historical source snapshots include both LF and CRLF files.
+# Preserve their exact bytes even when users clone/stage from Windows.
+* -text

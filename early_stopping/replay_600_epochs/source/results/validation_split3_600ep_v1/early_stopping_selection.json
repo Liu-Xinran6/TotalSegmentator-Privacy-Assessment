@@ -1,0 +1,6 @@
+{
+  "selected_epoch": 275,
+  "selected_validation_dice": 0.7468081249485927,
+  "stop_trigger_epoch": 350,
+  "comparison_epoch": 600
+}

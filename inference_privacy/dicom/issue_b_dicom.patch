@@ -1,0 +1,119 @@
+diff --git a/totalsegmentator/dicom_io.py b/totalsegmentator/dicom_io.py
+index f129365..53060fb 100644
+--- a/totalsegmentator/dicom_io.py
++++ b/totalsegmentator/dicom_io.py
+@@ -283,6 +283,7 @@ def dcm_to_nifti(input_path, output_path, tmp_dir=None, verbose=False):
+     output_path: a nifti file path
+     tmp_dir: extract zip file to this directory, else to the same directory as the zip file. Needs to be set if input is a zip file.
+     """
++    extract_dir = None
+     # Check if input_path is a zip file and extract it
+     if zipfile.is_zipfile(input_path):
+         if tmp_dir is None:
+@@ -294,20 +295,24 @@ def dcm_to_nifti(input_path, output_path, tmp_dir=None, verbose=False):
+             input_path = extract_dir
+ 
+     try:
+-        dicom2nifti.dicom_series_to_nifti(input_path, output_path, reorient_nifti=True)
+-    except ConversionValidationError as e:
+-        if "GANTRY_TILT" not in str(e):
+-            raise
+-        # Keep the original voxel grid (the tilt is stored as shear in the affine) instead of
+-        # resampling, so the segmentation still maps 1:1 onto the source slices for DICOM SEG
+-        # and RTSTRUCT output.
+-        print("WARNING: DICOM series has gantry tilt (non-orthogonal slices). Converting without "
+-              "resampling; the tilt is encoded in the NIfTI affine.")
+-        dicom2nifti_settings.disable_validate_orthogonal()
+         try:
+             dicom2nifti.dicom_series_to_nifti(input_path, output_path, reorient_nifti=True)
+-        finally:
+-            dicom2nifti_settings.enable_validate_orthogonal()
++        except ConversionValidationError as e:
++            if "GANTRY_TILT" not in str(e):
++                raise
++            # Keep the original voxel grid (the tilt is stored as shear in the affine) instead of
++            # resampling, so the segmentation still maps 1:1 onto the source slices for DICOM SEG
++            # and RTSTRUCT output.
++            print("WARNING: DICOM series has gantry tilt (non-orthogonal slices). Converting without "
++                  "resampling; the tilt is encoded in the NIfTI affine.")
++            dicom2nifti_settings.disable_validate_orthogonal()
++            try:
++                dicom2nifti.dicom_series_to_nifti(input_path, output_path, reorient_nifti=True)
++            finally:
++                dicom2nifti_settings.enable_validate_orthogonal()
++    finally:
++        if extract_dir is not None and os.path.exists(extract_dir):
++            shutil.rmtree(extract_dir, ignore_errors=True)
+ 
+ 
+ def detect_dicom_modality(series_path: Path) -> str | None:
+@@ -393,7 +398,7 @@ def save_mask_as_rtstruct(img_data, selected_classes, dcm_reference_file, output
+     rtstruct.save(str(output_path))
+ 
+ 
+-def save_mask_as_dicomseg(img_data, selected_classes, dcm_reference_file, output_path, nifti_affine, use_gpu=False):
++def save_mask_as_dicomseg(img_data, selected_classes, dcm_reference_file, output_path, nifti_affine, use_gpu=False, deidentify: bool = False):
+     """
+     Save segmentation as DICOM SEG using highdicom library.
+ 
+@@ -408,6 +413,7 @@ def save_mask_as_dicomseg(img_data, selected_classes, dcm_reference_file, output
+         output_path: output path for the DICOM SEG file  (file or directory)
+         nifti_affine: affine transformation matrix from nifti image
+         use_gpu: whether to use GPU for heavy array operations
++        deidentify: whether to remove direct patient identifiers for external sharing
+     """
+     import highdicom as hd
+     import pydicom
+@@ -620,10 +626,29 @@ def save_mask_as_dicomseg(img_data, selected_classes, dcm_reference_file, output
+         img_data = cp.asnumpy(img_data)
+ 
+     series_instance_uid = hd.UID()
++    # If de-identification is requested (e.g. for external research sharing),
++    # clone source images and strip/pseudonymise direct patient identifiers.
++    if deidentify:
++        import copy
++        seg_source_images = []
++        for img in source_images:
++            img_clone = copy.deepcopy(img)
++            img_clone.PatientName = "ANONYMOUS"
++            img_clone.PatientID = "ANONYMOUS"
++            img_clone.PatientBirthDate = ""
++            img_clone.AccessionNumber = ""
++            img_clone.ReferringPhysicianName = ""
++            img_clone.StudyDate = ""
++            img_clone.StudyTime = ""
++            img_clone.StudyID = ""
++            seg_source_images.append(img_clone)
++    else:
++        seg_source_images = source_images
++
+     # Create DICOM SEG
+     # Note: highdicom will handle the proper encoding of the multi-frame structure
+     seg = hd.seg.Segmentation(
+-        source_images=source_images,
++        source_images=seg_source_images,
+         pixel_array=img_data,
+         segmentation_type=hd.seg.SegmentationTypeValues.BINARY,
+         segment_descriptions=segment_descriptions,
+@@ -637,6 +662,22 @@ def save_mask_as_dicomseg(img_data, selected_classes, dcm_reference_file, output
+         device_serial_number="1"
+     )
+ 
++    if deidentify:
++        seg.PatientName = "ANONYMOUS"
++        seg.PatientID = "ANONYMOUS"
++        if hasattr(seg, "PatientBirthDate"):
++            seg.PatientBirthDate = ""
++        if hasattr(seg, "AccessionNumber"):
++            seg.AccessionNumber = ""
++        if hasattr(seg, "ReferringPhysicianName"):
++            seg.ReferringPhysicianName = ""
++        if hasattr(seg, "StudyDate"):
++            seg.StudyDate = ""
++        if hasattr(seg, "StudyTime"):
++            seg.StudyTime = ""
++        if hasattr(seg, "StudyID"):
++            seg.StudyID = ""
++
+     if output_path.is_dir():
+         output_path = output_path / f"{series_instance_uid}.dcm"

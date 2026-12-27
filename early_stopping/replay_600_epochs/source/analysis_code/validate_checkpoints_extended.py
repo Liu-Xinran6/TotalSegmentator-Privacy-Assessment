@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""Validate extended training and replay early stopping."""
+
+import argparse
+import csv
+import hashlib
+import json
+import os
+import sys
+from pathlib import Path
+
+
+def get_args():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--split", type=int, choices=(1, 2, 3), required=True)
+    parser.add_argument(
+        "--root", type=Path,
+        help="Experiment root; default: $VSC_DATA/d1_training_privacy",
+    )
+    parser.add_argument("--epochs", type=int, default=600)
+    parser.add_argument("--output-dir", type=Path, required=True)
+    return parser.parse_args()
+
+
+def read_json(path):
+    with path.open("r", encoding="utf-8") as handle:
+        return json.load(handle)
+
+
+def calculate_selection(records, rule):
+    """Preserve the original implementation's strictly greater comparison."""
+    best_epoch = None
+    best_score = -float("inf")
+    bad_checks = 0
+    trigger = None
+    for epoch, score in records:
+        if score > best_score + rule["min_delta"]:
+            best_epoch, best_score, bad_checks = epoch, score, 0
+        else:
+            bad_checks += 1
+        if bad_checks >= rule["patience_checks"]:
+            trigger = epoch
+            break
+    return best_epoch, best_score, trigger
+
+
+def export_new(directory, records, selection):
+    csv_path = directory / "validation_dice.csv"
+    json_path = directory / "early_stopping_selection.json"
+    if csv_path.exists() or json_path.exists():
+        raise FileExistsError("Destination file already exists; refusing overwrite")
+    directory.mkdir(parents=True, exist_ok=True)
+    # Exclusive creation: protect original experimental artifacts.
+    with csv_path.open("x", newline="", encoding="utf-8") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(["epoch", "validation_mean_dice"])
+        writer.writerows(records)
+    with json_path.open("x", encoding="utf-8") as handle:
+        json.dump(selection, handle, indent=2)
+        handle.write("\n")
+    print(f"Fresh derived files written in: {directory}")
+
+
+def main():
+    args = get_args()
+    if args.root is None:
+        if not os.environ.get("VSC_DATA"):
+            raise SystemExit("Set VSC_DATA or supply --root")
+        root = Path(os.environ["VSC_DATA"]) / "d1_training_privacy"
+    else:
+        root = args.root
+    root = root.resolve()
+    if args.epochs <= 0 or args.epochs % 25:
+        raise SystemExit("Invalid epoch count")
+    if args.output_dir.exists():
+        raise SystemExit("Output directory already exists")
+
+    # The original helper module is in the adjacent project code, not in this
+    # script's directory. Importing this way works from any current directory.
+    sys.path.insert(0, str(root / "code_torch21"))
+    import numpy as np
+    import torch
+    from model_utils import build_network, dice_per_class, normalise, predict_logits
+
+    if not torch.cuda.is_available():
+        raise SystemExit("CUDA GPU unavailable; request a wICE GPU node first")
+
+    s = args.split
+    source = root / f"bundle/splits/split_{s}.json"
+    protocol = read_json(root / f"protocol_split{s}_{args.epochs}ep_v1/protocol.json")
+    split = read_json(source)
+    run = root / f"results/d1_split{s}_{args.epochs}ep_v1"
+    trained = read_json(run / "trained_on.json")
+    data_dir = root / "bundle/preprocessed"
+
+    val_ids = protocol["validation_ids"]
+    test_ids = protocol["mia_test_nonmember_ids"]
+    epochs = protocol["checkpoint_epochs"]
+    rule = protocol["early_stop_rule"]
+    assert hashlib.sha256(source.read_bytes()).hexdigest() == protocol["source_sha256"]
+    assert set(trained["members"]) == set(split["members"])
+    assert len(trained["members"]) == 51
+    assert len(val_ids) == 10 and len(test_ids) == 41
+    assert len(set(val_ids)) == 10 and len(set(test_ids)) == 41
+    assert set(val_ids).isdisjoint(test_ids)
+    assert set(val_ids + test_ids) == set(split["non_members"])
+    assert set(val_ids + test_ids).isdisjoint(trained["members"])
+    assert epochs == list(range(25, args.epochs + 1, 25))
+    assert rule["check_interval_epochs"] == 25
+    assert rule["min_delta"] == 0.005 and rule["patience_checks"] == 3
+    for epoch in epochs:
+        checkpoint = run / f"checkpoint_ep{epoch:04d}.pth"
+        if not checkpoint.is_file():
+            raise FileNotFoundError(checkpoint)
+
+    records = []
+    for epoch in epochs:
+        checkpoint = run / f"checkpoint_ep{epoch:04d}.pth"
+        ck = torch.load(checkpoint, map_location="cpu", weights_only=False)
+        assert ck["current_epoch"] == epoch
+        weights = ck["network_weights"]
+        n_classes = weights["decoder.seg_layers.0.weight"].shape[0]
+        net = build_network(n_classes, ck["init_args"]["features"])
+        net.load_state_dict(weights)
+        net.cuda().eval()
+        stats = ck["init_args"]["norm_stats"]
+        patch = ck["init_args"]["patch"]
+        values = []
+        with torch.no_grad():
+            for image_id in val_ids:
+                with np.load(data_dir / f"{image_id}.npz", allow_pickle=False) as z:
+                    ct, label = z["ct"], z["label"]
+                logits = predict_logits(net, normalise(ct, stats), patch, "cuda")
+                pred = logits.argmax(0).numpy()
+                d = dice_per_class(pred, label, n_classes)
+                if not np.isfinite(d).any():
+                    raise RuntimeError(f"No finite class Dice at epoch {epoch}")
+                values.append(float(np.nanmean(d)))
+        score = float(np.mean(values))
+        assert np.isfinite(score)
+        records.append((epoch, score))
+        print(f"Epoch {epoch:3d}: Validation Dice = {score:.4f}", flush=True)
+        del net, ck
+
+    best_epoch, best_score, trigger = calculate_selection(records, rule)
+    selection = {
+        "selected_epoch": best_epoch,
+        "selected_validation_dice": best_score,
+        "stop_trigger_epoch": trigger,
+        "comparison_epoch": args.epochs,
+    }
+    print(f"Selected checkpoint: {best_epoch}")
+    print(f"Patience triggered at: {trigger}")
+    export_new(args.output_dir, records, selection)
+    print(f"Split {s} extended validation: PASS")
+
+
+if __name__ == "__main__":
+    main()

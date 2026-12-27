@@ -1,0 +1,14 @@
+test_exact_min_delta_does_not_reset_patience (test_early_stopping.TestEarlyStopping.test_exact_min_delta_does_not_reset_patience) ... ok
+test_first_check_selects_checkpoint (test_early_stopping.TestEarlyStopping.test_first_check_selects_checkpoint) ... ok
+test_improvement_resets_patience (test_early_stopping.TestEarlyStopping.test_improvement_resets_patience) ... ok
+test_no_trigger_before_training_limit (test_early_stopping.TestEarlyStopping.test_no_trigger_before_training_limit) ... ok
+test_reject_invalid_dice (test_early_stopping.TestEarlyStopping.test_reject_invalid_dice) ... ok
+test_reject_missing_validation_check (test_early_stopping.TestEarlyStopping.test_reject_missing_validation_check) ... ok
+test_replay_three_recorded_splits (test_early_stopping.TestEarlyStopping.test_replay_three_recorded_splits) ... ok
+test_three_failed_checks_stop_and_restore_accepted_best (test_early_stopping.TestEarlyStopping.test_three_failed_checks_stop_and_restore_accepted_best) ... ok
+test_validation_preserves_training_log (test_log_integration.TestLogIntegration.test_validation_preserves_training_log) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.022s
+
+OK

@@ -1,0 +1,19 @@
+# Generated files and local inputs do not belong in this evidence snapshot.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+*.pth
+*.pt
+*.ckpt
+*.nii
+*.nii.gz
+*.dcm
+*.pkl
+*.npz
+*.npy
+*.zip
+.DS_Store

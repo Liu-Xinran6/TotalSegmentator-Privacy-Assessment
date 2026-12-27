@@ -1,0 +1,19 @@
+split,attack,epoch,auc
+Split 1,A1 loss,300,0.789
+Split 1,A2 confidence,300,0.633
+Split 1,A2 negative entropy,300,0.629
+Split 1,A3 stability,300,0.573
+Split 1,A4 momentum cosine,300,0.603
+Split 1,A4 negative gradient norm,300,0.994
+Split 2,A1 loss,300,0.736
+Split 2,A2 confidence,300,0.644
+Split 2,A2 negative entropy,300,0.644
+Split 2,A3 stability,300,0.586
+Split 2,A4 momentum cosine,300,0.657
+Split 2,A4 negative gradient norm,300,0.925
+Split 3,A1 loss,300,0.774
+Split 3,A2 confidence,300,0.577
+Split 3,A2 negative entropy,300,0.566
+Split 3,A3 stability,300,0.623
+Split 3,A4 momentum cosine,300,0.419
+Split 3,A4 negative gradient norm,300,0.962

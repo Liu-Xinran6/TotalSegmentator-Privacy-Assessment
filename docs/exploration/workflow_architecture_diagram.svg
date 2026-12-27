@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 680" width="100%" height="100%" style="background-color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <!-- Arrow Markers -->
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ea580c"/>
+    </marker>
+    <marker id="arrow-red-dashed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c2410c"/>
+    </marker>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="1" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- 1. HOSPITAL NETWORK CONTAINER (LEFT) -->
+  <rect x="25" y="25" width="880" height="630" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="45" y="55" fill="#475569" font-size="14" font-weight="700" letter-spacing="1">HOSPITAL NETWORK  •  DATA CONTROLLER: THE HOSPITAL</text>
+
+  <!-- Section Column Headers -->
+  <text x="48" y="90" fill="#64748b" font-size="11" font-weight="700" letter-spacing="0.5">CLINICAL SYSTEMS</text>
+  <text x="240" y="90" fill="#64748b" font-size="11" font-weight="700" letter-spacing="0.5">AROUND THE TOOL</text>
+  <text x="420" y="90" fill="#0d9488" font-size="12" font-weight="700" letter-spacing="0.5">SEGMENTATION SERVER • GPU / DOCKER</text>
+
+  <!-- Clinical Systems -->
+  <!-- CT / MR Scanner -->
+  <g transform="translate(45, 110)">
+    <rect width="165" height="75" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="14" y="28" fill="#1e293b" font-size="13" font-weight="700">CT / MR scanner</text>
+    <text x="14" y="48" fill="#64748b" font-size="11">writes DICOM studies</text>
+    <text x="14" y="63" fill="#0284c7" font-size="10" font-weight="600">Local Acquisition</text>
+  </g>
+
+  <!-- PACS Archive (PHI Storage) -->
+  <g transform="translate(45, 230)">
+    <rect width="165" height="95" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="2" filter="url(#shadow)"/>
+    <text x="14" y="26" fill="#9a3412" font-size="13" font-weight="700">PACS archive</text>
+    <text x="14" y="46" fill="#c2410c" font-size="11" font-weight="600">every study + full header</text>
+    <text x="14" y="64" fill="#64748b" font-size="10">patient name, ID, DOB,</text>
+    <text x="14" y="78" fill="#64748b" font-size="10">study date, physician</text>
+  </g>
+
+  <!-- Radiology Viewer -->
+  <g transform="translate(45, 375)">
+    <rect width="165" height="75" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="14" y="28" fill="#1e293b" font-size="13" font-weight="700">Radiology viewer</text>
+    <text x="14" y="48" fill="#64748b" font-size="11">radiologist reviews</text>
+    <text x="14" y="63" fill="#64748b" font-size="11">diagnostic results</text>
+  </g>
+
+  <!-- Around the Tool -->
+  <!-- Staff Accounts -->
+  <g transform="translate(235, 110)">
+    <rect width="150" height="75" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-dasharray="4,4" stroke-width="1.5"/>
+    <text x="12" y="26" fill="#334155" font-size="12" font-weight="700">Staff accounts</text>
+    <text x="12" y="44" fill="#64748b" font-size="10">clinicians, researchers,</text>
+    <text x="12" y="58" fill="#64748b" font-size="10">IT admins (assumed)</text>
+  </g>
+
+  <!-- DICOM Router / Script -->
+  <g transform="translate(235, 230)">
+    <rect width="150" height="95" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-dasharray="4,4" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="12" y="25" fill="#334155" font-size="12" font-weight="700">DICOM router / script</text>
+    <text x="12" y="44" fill="#64748b" font-size="10">pulls new studies</text>
+    <text x="12" y="58" fill="#64748b" font-size="10">triggers CLI / Docker</text>
+    <text x="12" y="74" fill="#64748b" font-size="10">pushes results back</text>
+  </g>
+
+  <!-- Research Database -->
+  <g transform="translate(235, 375)">
+    <rect width="150" height="75" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-dasharray="4,4" stroke-width="1.5"/>
+    <text x="12" y="26" fill="#334155" font-size="12" font-weight="700">Research database</text>
+    <text x="12" y="44" fill="#64748b" font-size="10">secondary analytics,</text>
+    <text x="12" y="58" fill="#64748b" font-size="10">masked volumes</text>
+  </g>
+
+  <!-- SEGMENTATION SERVER CONTAINER -->
+  <rect x="410" y="105" width="475" height="495" rx="12" fill="#ffffff" stroke="#0d9488" stroke-width="2" filter="url(#shadow)"/>
+
+  <!-- TotalSegmentator Pipeline Box -->
+  <g transform="translate(425, 120)">
+    <rect width="445" height="105" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+    <text x="16" y="26" fill="#0f766e" font-size="14" font-weight="700">TotalSegmentator pipeline (Core Engine)</text>
+    <text x="16" y="48" fill="#334155" font-size="11">1. Orchestrator → 2. DICOM-to-NIfTI → 3. Preprocessing</text>
+    <text x="16" y="65" fill="#334155" font-size="11">→ 4. nnU-Net 3D Inference → 5. Post-process → 6. Export</text>
+    
+    <rect x="16" y="76" width="165" height="20" rx="4" fill="#ccfbf1"/>
+    <text x="24" y="90" fill="#0f766e" font-size="10" font-weight="700">Scan stays on this server</text>
+  </g>
+
+  <!-- config.json Box -->
+  <g transform="translate(425, 240)">
+    <rect width="215" height="95" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="12" y="22" fill="#1e293b" font-size="12" font-weight="700">config.json (shared)</text>
+    <text x="12" y="40" fill="#dc2626" font-size="10" font-weight="600">• one persistent totalseg_id</text>
+    <text x="12" y="55" fill="#dc2626" font-size="10" font-weight="600">• institution license key</text>
+    <text x="12" y="70" fill="#334155" font-size="10">• prediction_counter (dept. load)</text>
+    <text x="12" y="85" fill="#64748b" font-size="9" font-style="italic">Stored plain text on disk</text>
+  </g>
+
+  <!-- Weights Cache Box -->
+  <g transform="translate(655, 240)">
+    <rect width="215" height="45" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="12" y="20" fill="#1e293b" font-size="12" font-weight="700">Weights cache</text>
+    <text x="12" y="34" fill="#64748b" font-size="10">nnUNet models (~/.totalsegmentator)</text>
+  </g>
+
+  <!-- Temp Dir Box -->
+  <g transform="translate(655, 295)">
+    <rect width="215" height="50" rx="8" fill="#ffffff" stroke="#ef4444" stroke-dasharray="4,4" stroke-width="1.5"/>
+    <text x="12" y="18" fill="#b91c1c" font-size="11" font-weight="700">Temp dir (/tmp or %TEMP%)</text>
+    <text x="12" y="32" fill="#475569" font-size="10">unzipped DICOM, raw NIfTI</text>
+    <text x="12" y="44" fill="#dc2626" font-size="9" font-style="italic">Unencrypted PHI scratch space</text>
+  </g>
+
+  <!-- Output Folder + Logs Box -->
+  <g transform="translate(425, 385)">
+    <rect width="445" height="100" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+    <text x="16" y="24" fill="#9a3412" font-size="13" font-weight="700">Output folder + logs</text>
+    <text x="16" y="44" fill="#334155" font-size="11">Generated masks, DICOM SEG, statistics.json, run_report.json</text>
+    <text x="16" y="62" fill="#dc2626" font-size="11" font-weight="600">⚠ DICOM SEG retains Patient Name, ID, &amp; Study Metadata</text>
+    <text x="16" y="82" fill="#64748b" font-size="10">Hospital filesystem / shared drive (access set by hospital IT)</text>
+  </g>
+
+  <!-- Internal Connections within Hospital -->
+  <!-- Scanner to PACS -->
+  <line x1="127" y1="185" x2="127" y2="225" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-gray)"/>
+  <!-- PACS to Viewer -->
+  <line x1="127" y1="325" x2="127" y2="370" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-gray)"/>
+
+  <!-- PACS and Router -->
+  <line x1="210" y1="260" x2="230" y2="260" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-gray)"/>
+  <text x="212" y="253" fill="#64748b" font-size="9" font-weight="700">pull</text>
+  <line x1="230" y1="290" x2="215" y2="290" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-gray)"/>
+  <text x="212" y="303" fill="#64748b" font-size="9" font-weight="700">push</text>
+
+  <!-- Staff to Server -->
+  <line x1="385" y1="145" x2="420" y2="145" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-gray)"/>
+  <text x="365" y="138" fill="#64748b" font-size="9" font-weight="600">run jobs</text>
+
+  <!-- Router to Pipeline -->
+  <path d="M 385,250 C 405,250 405,180 420,180" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-gray)"/>
+  <text x="395" y="210" fill="#64748b" font-size="9" font-weight="700">scan in</text>
+
+  <!-- Pipeline to Output -->
+  <line x1="530" y1="225" x2="530" y2="380" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-gray)"/>
+
+  <!-- Output to Router -->
+  <path d="M 425,435 L 400,435 L 400,310 L 385,310" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow-gray)"/>
+
+  <!-- Output to Research Database -->
+  <line x1="425" y1="412" x2="385" y2="412" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow-gray)"/>
+
+  <!-- 2. FIREWALL / TRUST BOUNDARY -->
+  <line x1="940" y1="25" x2="940" y2="655" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="6,6"/>
+  <rect x="915" y="295" width="50" height="70" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="940" y="315" fill="#c2410c" font-size="9" font-weight="700" text-anchor="middle">FIREWALL</text>
+  <text x="940" y="330" fill="#c2410c" font-size="8" font-weight="600" text-anchor="middle">&amp; PROXY</text>
+  <text x="940" y="350" fill="#64748b" font-size="8" text-anchor="middle">Boundary</text>
+
+  <!-- 3. INTERNET / THIRD-PARTY SERVERS (RIGHT) -->
+  <rect x="975" y="25" width="340" height="630" rx="16" fill="#fffaf5" stroke="#fdba74" stroke-width="2"/>
+  <text x="995" y="55" fill="#9a3412" font-size="14" font-weight="700" letter-spacing="1">INTERNET  •  THIRD-PARTY SERVERS</text>
+
+  <!-- stats.totalsegmentator.com (Telemetry) -->
+  <g transform="translate(995, 105)">
+    <rect width="300" height="95" rx="8" fill="#ffffff" stroke="#ea580c" stroke-width="2" filter="url(#shadow)"/>
+    <text x="14" y="25" fill="#c2410c" font-size="13" font-weight="700">stats.totalsegmentator.com</text>
+    <text x="14" y="44" fill="#dc2626" font-size="11" font-weight="600">Usage telemetry (POST every run)</text>
+    <text x="14" y="60" fill="#475569" font-size="10">• totalseg_id + prediction_counter</text>
+    <text x="14" y="74" fill="#475569" font-size="10">• license_number (links institution identity)</text>
+    <text x="14" y="88" fill="#475569" font-size="10">• task, speed, platform, hospital IP</text>
+  </g>
+
+  <!-- backend.totalsegmentator.com -->
+  <g transform="translate(995, 220)">
+    <rect width="300" height="80" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="14" y="24" fill="#1e293b" font-size="13" font-weight="700">backend.totalsegmentator.com</text>
+    <text x="14" y="44" fill="#334155" font-size="11">License verification API</text>
+    <text x="14" y="60" fill="#64748b" font-size="10">Commercial / academic license weights download</text>
+  </g>
+
+  <!-- github.com releases -->
+  <g transform="translate(995, 320)">
+    <rect width="300" height="70" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" filter="url(#shadow)"/>
+    <text x="14" y="24" fill="#1e293b" font-size="13" font-weight="700">github.com releases</text>
+    <text x="14" y="44" fill="#334155" font-size="11">Public model weights distribution</text>
+    <text x="14" y="58" fill="#64748b" font-size="10">Downloaded on first execution (Task 251-298)</text>
+  </g>
+
+  <!-- Hosted Web Service (Alternative) -->
+  <g transform="translate(995, 430)">
+    <rect width="300" height="95" rx="8" fill="#ffffff" stroke="#c2410c" stroke-dasharray="5,5" stroke-width="2"/>
+    <text x="14" y="24" fill="#c2410c" font-size="13" font-weight="700">Hosted web service (Alternative)</text>
+    <text x="14" y="44" fill="#64748b" font-size="10">Online cloud segmentation API</text>
+    <text x="14" y="62" fill="#b91c1c" font-size="11" font-weight="600">⚠ Receives entire 3D medical scan</text>
+    <text x="14" y="78" fill="#64748b" font-size="10">Used only if local server is bypassed</text>
+  </g>
+
+  <!-- 4. CROSS-BOUNDARY DATA FLOW ARROWS -->
+
+  <!-- Telemetry Arrow (Every Run) -->
+  <line x1="885" y1="150" x2="990" y2="150" stroke="#ea580c" stroke-width="2.5" marker-end="url(#arrow-orange)"/>
+  <rect x="895" y="132" width="80" height="18" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+  <text x="935" y="145" fill="#c2410c" font-size="9" font-weight="700" text-anchor="middle">every run</text>
+
+  <!-- License Check Arrow -->
+  <line x1="885" y1="260" x2="990" y2="260" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-gray)"/>
+  <rect x="900" y="242" width="70" height="18" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+  <text x="935" y="255" fill="#475569" font-size="9" font-weight="700" text-anchor="middle">license</text>
+
+  <!-- Weights Download Arrow -->
+  <line x1="990" y1="355" x2="885" y2="355" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-gray)"/>
+  <rect x="900" y="337" width="70" height="18" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+  <text x="935" y="350" fill="#475569" font-size="9" font-weight="700" text-anchor="middle">first use</text>
+
+  <!-- Full Scan Upload (Clean curve around bottom) -->
+  <path d="M 127,450 C 127,620 900,620 990,480" fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="6,6" marker-end="url(#arrow-red-dashed)"/>
+  <rect x="420" y="608" width="450" height="22" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+  <text x="645" y="623" fill="#c2410c" font-size="10" font-weight="700" text-anchor="middle">whole scan uploaded, only if external cloud service is used instead of local server</text>
+
+</svg>

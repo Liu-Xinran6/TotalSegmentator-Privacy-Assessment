@@ -1,0 +1,7 @@
+split,epoch,validation_mean_dice,member_mean_dice,mia_test_nonmember_mean_dice,a1_loss_auc,a4_negative_grad_norm_auc
+Split 1,250,0.7585,0.7957,0.6735,0.762,0.916
+Split 1,300,0.7648,0.8238,0.6833,0.789,0.994
+Split 2,250,0.7207,0.7784,0.6894,0.699,0.793
+Split 2,300,0.7368,0.7872,0.6937,0.736,0.925
+Split 3,250,0.6964,0.7927,0.6396,0.755,0.887
+Split 3,300,0.7115,0.8099,0.6494,0.774,0.962

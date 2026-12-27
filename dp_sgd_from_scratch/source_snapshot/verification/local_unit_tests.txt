@@ -1,0 +1,242 @@
+CPU synthetic unit tests rerun for this review snapshot
+Python 3.13.5 | torch 2.10.0+cpu | numpy 2.3.5
+No real-data, GPU, upstream-model or Opacus runtime validation in this rerun.
+
+D1_dp_batch8_explore_v1
+Exit status: 0
+test_batch8_lr_sampling_and_accounting_arguments (test_batch8.TestBatch8.test_batch8_lr_sampling_and_accounting_arguments) ... ok
+test_fixed_exposure_and_horizon (test_batch8.TestBatch8.test_fixed_exposure_and_horizon) ... ok
+test_duplicate_rejected (test_dp_optimizer.TestDPCore.test_duplicate_rejected) ... ok
+test_empty_batch_noise_and_accounting (test_dp_optimizer.TestDPCore.test_empty_batch_noise_and_accounting) ... ok
+test_fixed_hu_transform (test_dp_optimizer.TestDPCore.test_fixed_hu_transform) ... ok
+test_joint_clipping (test_dp_optimizer.TestDPCore.test_joint_clipping) ... ok
+test_noise_scale_and_fixed_denominator (test_dp_optimizer.TestDPCore.test_noise_scale_and_fixed_denominator) ... ok
+test_nonempty_step_accounted_once (test_dp_optimizer.TestDPCore.test_nonempty_step_accounted_once) ... ok
+test_per_scan_clipping_not_batch_clipping (test_dp_optimizer.TestDPCore.test_per_scan_clipping_not_batch_clipping) ... ok
+test_poisson_no_duplicates_and_empty_allowed (test_dp_optimizer.TestDPCore.test_poisson_no_duplicates_and_empty_allowed) ... ok
+test_small_gradient_unchanged (test_dp_optimizer.TestDPCore.test_small_gradient_unchanged) ... ok
+test_fixed_schedule (test_frozen_partitions.TestFrozenPartitions.test_fixed_schedule) ... ok
+test_mia_mismatch_rejected (test_frozen_partitions.TestFrozenPartitions.test_mia_mismatch_rejected) ... ok
+test_overlap_rejected (test_frozen_partitions.TestFrozenPartitions.test_overlap_rejected) ... ok
+test_source_change_rejected (test_frozen_partitions.TestFrozenPartitions.test_source_change_rejected) ... ok
+test_valid_frozen_partitions (test_frozen_partitions.TestFrozenPartitions.test_valid_frozen_partitions) ... ok
+test_schedule_rejects_overrun (test_schedule.ScheduleTests.test_schedule_rejects_overrun) ... ok
+test_segmented_lr_schedule (test_schedule.ScheduleTests.test_segmented_lr_schedule) ... ok
+test_unused_parameter_zero_before_clipping_and_noised (test_unused_parameter.TestUnusedParameter.test_unused_parameter_zero_before_clipping_and_noised) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.945s
+
+OK
+
+
+D1_dp_core_v1
+Exit status: 0
+test_duplicate_rejected (test_dp_optimizer.TestDPCore.test_duplicate_rejected) ... ok
+test_empty_batch_noise_and_accounting (test_dp_optimizer.TestDPCore.test_empty_batch_noise_and_accounting) ... ok
+test_fixed_hu_transform (test_dp_optimizer.TestDPCore.test_fixed_hu_transform) ... ok
+test_joint_clipping (test_dp_optimizer.TestDPCore.test_joint_clipping) ... ok
+test_noise_scale_and_fixed_denominator (test_dp_optimizer.TestDPCore.test_noise_scale_and_fixed_denominator) ... ok
+test_nonempty_step_accounted_once (test_dp_optimizer.TestDPCore.test_nonempty_step_accounted_once) ... ok
+test_per_scan_clipping_not_batch_clipping (test_dp_optimizer.TestDPCore.test_per_scan_clipping_not_batch_clipping) ... ok
+test_poisson_no_duplicates_and_empty_allowed (test_dp_optimizer.TestDPCore.test_poisson_no_duplicates_and_empty_allowed) ... ok
+test_small_gradient_unchanged (test_dp_optimizer.TestDPCore.test_small_gradient_unchanged) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.867s
+
+OK
+
+
+D1_dp_explore_100ep_v1
+Exit status: 0
+test_duplicate_rejected (test_dp_optimizer.TestDPCore.test_duplicate_rejected) ... ok
+test_empty_batch_noise_and_accounting (test_dp_optimizer.TestDPCore.test_empty_batch_noise_and_accounting) ... ok
+test_fixed_hu_transform (test_dp_optimizer.TestDPCore.test_fixed_hu_transform) ... ok
+test_joint_clipping (test_dp_optimizer.TestDPCore.test_joint_clipping) ... ok
+test_noise_scale_and_fixed_denominator (test_dp_optimizer.TestDPCore.test_noise_scale_and_fixed_denominator) ... ok
+test_nonempty_step_accounted_once (test_dp_optimizer.TestDPCore.test_nonempty_step_accounted_once) ... ok
+test_per_scan_clipping_not_batch_clipping (test_dp_optimizer.TestDPCore.test_per_scan_clipping_not_batch_clipping) ... ok
+test_poisson_no_duplicates_and_empty_allowed (test_dp_optimizer.TestDPCore.test_poisson_no_duplicates_and_empty_allowed) ... ok
+test_small_gradient_unchanged (test_dp_optimizer.TestDPCore.test_small_gradient_unchanged) ... ok
+test_fixed_schedule (test_frozen_partitions.TestFrozenPartitions.test_fixed_schedule) ... ok
+test_mia_mismatch_rejected (test_frozen_partitions.TestFrozenPartitions.test_mia_mismatch_rejected) ... ok
+test_overlap_rejected (test_frozen_partitions.TestFrozenPartitions.test_overlap_rejected) ... ok
+test_source_change_rejected (test_frozen_partitions.TestFrozenPartitions.test_source_change_rejected) ... ok
+test_valid_frozen_partitions (test_frozen_partitions.TestFrozenPartitions.test_valid_frozen_partitions) ... ok
+test_schedule_rejects_overrun (test_schedule.ScheduleTests.test_schedule_rejects_overrun) ... ok
+test_segmented_lr_schedule (test_schedule.ScheduleTests.test_segmented_lr_schedule) ... ok
+test_unused_parameter_zero_before_clipping_and_noised (test_unused_parameter.TestUnusedParameter.test_unused_parameter_zero_before_clipping_and_noised) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.966s
+
+OK
+
+
+D1_dp_integration_v1
+Exit status: 0
+test_duplicate_rejected (test_dp_optimizer.TestDPCore.test_duplicate_rejected) ... ok
+test_empty_batch_noise_and_accounting (test_dp_optimizer.TestDPCore.test_empty_batch_noise_and_accounting) ... ok
+test_fixed_hu_transform (test_dp_optimizer.TestDPCore.test_fixed_hu_transform) ... ok
+test_joint_clipping (test_dp_optimizer.TestDPCore.test_joint_clipping) ... ok
+test_noise_scale_and_fixed_denominator (test_dp_optimizer.TestDPCore.test_noise_scale_and_fixed_denominator) ... ok
+test_nonempty_step_accounted_once (test_dp_optimizer.TestDPCore.test_nonempty_step_accounted_once) ... ok
+test_per_scan_clipping_not_batch_clipping (test_dp_optimizer.TestDPCore.test_per_scan_clipping_not_batch_clipping) ... ok
+test_poisson_no_duplicates_and_empty_allowed (test_dp_optimizer.TestDPCore.test_poisson_no_duplicates_and_empty_allowed) ... ok
+test_small_gradient_unchanged (test_dp_optimizer.TestDPCore.test_small_gradient_unchanged) ... ok
+test_unused_parameter_zero_before_clipping_and_noised (test_unused_parameter.TestUnusedParameter.test_unused_parameter_zero_before_clipping_and_noised) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.713s
+
+OK
+
+
+D1_dp_multipatch_v1
+Exit status: 0
+test_duplicate_rejected (test_dp_optimizer.TestDPCore.test_duplicate_rejected) ... ok
+test_empty_batch_noise_and_accounting (test_dp_optimizer.TestDPCore.test_empty_batch_noise_and_accounting) ... ok
+test_fixed_hu_transform (test_dp_optimizer.TestDPCore.test_fixed_hu_transform) ... ok
+test_joint_clipping (test_dp_optimizer.TestDPCore.test_joint_clipping) ... ok
+test_noise_scale_and_fixed_denominator (test_dp_optimizer.TestDPCore.test_noise_scale_and_fixed_denominator) ... ok
+test_nonempty_step_accounted_once (test_dp_optimizer.TestDPCore.test_nonempty_step_accounted_once) ... ok
+test_per_scan_clipping_not_batch_clipping (test_dp_optimizer.TestDPCore.test_per_scan_clipping_not_batch_clipping) ... ok
+test_poisson_no_duplicates_and_empty_allowed (test_dp_optimizer.TestDPCore.test_poisson_no_duplicates_and_empty_allowed) ... ok
+test_small_gradient_unchanged (test_dp_optimizer.TestDPCore.test_small_gradient_unchanged) ... ok
+test_fixed_schedule (test_frozen_partitions.TestFrozenPartitions.test_fixed_schedule) ... ok
+test_mia_mismatch_rejected (test_frozen_partitions.TestFrozenPartitions.test_mia_mismatch_rejected) ... ok
+test_overlap_rejected (test_frozen_partitions.TestFrozenPartitions.test_overlap_rejected) ... ok
+test_source_change_rejected (test_frozen_partitions.TestFrozenPartitions.test_source_change_rejected) ... ok
+test_valid_frozen_partitions (test_frozen_partitions.TestFrozenPartitions.test_valid_frozen_partitions) ... ok
+test_empty_batch_no_patches (test_multipatch.MultiPatchTests.test_empty_batch_no_patches) ... ok
+test_invalid_k (test_multipatch.MultiPatchTests.test_invalid_k) ... ok
+test_k1_exact_compatibility (test_multipatch.MultiPatchTests.test_k1_exact_compatibility) ... ok
+test_mean_before_clipping_not_patch_clipping (test_multipatch.MultiPatchTests.test_mean_before_clipping_not_patch_clipping) ... ok
+test_mean_gradient_matches_arithmetic (test_multipatch.MultiPatchTests.test_mean_gradient_matches_arithmetic) ... ok
+test_one_accountant_step_and_fixed_noise (test_multipatch.MultiPatchTests.test_one_accountant_step_and_fixed_noise) ... ok
+test_separate_frozen_protocol (test_multipatch.MultiPatchTests.test_separate_frozen_protocol) ... ok
+test_overlap_rejected (test_scaling.ScalingTests.test_overlap_rejected) ... ok
+test_q_propagates_to_sampling_and_accountant (test_scaling.ScalingTests.test_q_propagates_to_sampling_and_accountant) ... ok
+test_tampered_scan_rejected (test_scaling.ScalingTests.test_tampered_scan_rejected) ... ok
+test_valid_and_frozen_hashes (test_scaling.ScalingTests.test_valid_and_frozen_hashes) ... ok
+test_schedule_rejects_overrun (test_schedule.ScheduleTests.test_schedule_rejects_overrun) ... ok
+test_segmented_lr_schedule (test_schedule.ScheduleTests.test_segmented_lr_schedule) ... ok
+test_unused_parameter_zero_before_clipping_and_noised (test_unused_parameter.TestUnusedParameter.test_unused_parameter_zero_before_clipping_and_noised) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.940s
+
+OK
+
+
+D1_dp_optimizer_ablation_v1
+Exit status: 0
+test_duplicate_rejected (test_dp_optimizer.TestDPCore.test_duplicate_rejected) ... ok
+test_empty_batch_noise_and_accounting (test_dp_optimizer.TestDPCore.test_empty_batch_noise_and_accounting) ... ok
+test_fixed_hu_transform (test_dp_optimizer.TestDPCore.test_fixed_hu_transform) ... ok
+test_joint_clipping (test_dp_optimizer.TestDPCore.test_joint_clipping) ... ok
+test_noise_scale_and_fixed_denominator (test_dp_optimizer.TestDPCore.test_noise_scale_and_fixed_denominator) ... ok
+test_nonempty_step_accounted_once (test_dp_optimizer.TestDPCore.test_nonempty_step_accounted_once) ... ok
+test_per_scan_clipping_not_batch_clipping (test_dp_optimizer.TestDPCore.test_per_scan_clipping_not_batch_clipping) ... ok
+test_poisson_no_duplicates_and_empty_allowed (test_dp_optimizer.TestDPCore.test_poisson_no_duplicates_and_empty_allowed) ... ok
+test_small_gradient_unchanged (test_dp_optimizer.TestDPCore.test_small_gradient_unchanged) ... ok
+test_fixed_schedule (test_frozen_partitions.TestFrozenPartitions.test_fixed_schedule) ... ok
+test_mia_mismatch_rejected (test_frozen_partitions.TestFrozenPartitions.test_mia_mismatch_rejected) ... ok
+test_overlap_rejected (test_frozen_partitions.TestFrozenPartitions.test_overlap_rejected) ... ok
+test_source_change_rejected (test_frozen_partitions.TestFrozenPartitions.test_source_change_rejected) ... ok
+test_valid_frozen_partitions (test_frozen_partitions.TestFrozenPartitions.test_valid_frozen_partitions) ... ok
+test_lr_schedule_respects_variant (test_optimizer_ablation.OptimizerAblationTests.test_lr_schedule_respects_variant) ... ok
+test_optimizer_configs (test_optimizer_ablation.OptimizerAblationTests.test_optimizer_configs) ... ok
+test_trainer_passes_lr_to_schedule (test_optimizer_ablation.OptimizerAblationTests.test_trainer_passes_lr_to_schedule) ... ok
+test_schedule_rejects_overrun (test_schedule.ScheduleTests.test_schedule_rejects_overrun) ... ok
+test_segmented_lr_schedule (test_schedule.ScheduleTests.test_segmented_lr_schedule) ... ok
+test_unused_parameter_zero_before_clipping_and_noised (test_unused_parameter.TestUnusedParameter.test_unused_parameter_zero_before_clipping_and_noised) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.884s
+
+OK
+
+
+D1_dp_pilot_v1
+Exit status: 0
+test_duplicate_rejected (test_dp_optimizer.TestDPCore.test_duplicate_rejected) ... ok
+test_empty_batch_noise_and_accounting (test_dp_optimizer.TestDPCore.test_empty_batch_noise_and_accounting) ... ok
+test_fixed_hu_transform (test_dp_optimizer.TestDPCore.test_fixed_hu_transform) ... ok
+test_joint_clipping (test_dp_optimizer.TestDPCore.test_joint_clipping) ... ok
+test_noise_scale_and_fixed_denominator (test_dp_optimizer.TestDPCore.test_noise_scale_and_fixed_denominator) ... ok
+test_nonempty_step_accounted_once (test_dp_optimizer.TestDPCore.test_nonempty_step_accounted_once) ... ok
+test_per_scan_clipping_not_batch_clipping (test_dp_optimizer.TestDPCore.test_per_scan_clipping_not_batch_clipping) ... ok
+test_poisson_no_duplicates_and_empty_allowed (test_dp_optimizer.TestDPCore.test_poisson_no_duplicates_and_empty_allowed) ... ok
+test_small_gradient_unchanged (test_dp_optimizer.TestDPCore.test_small_gradient_unchanged) ... ok
+test_fixed_schedule (test_frozen_partitions.TestFrozenPartitions.test_fixed_schedule) ... ok
+test_mia_mismatch_rejected (test_frozen_partitions.TestFrozenPartitions.test_mia_mismatch_rejected) ... ok
+test_overlap_rejected (test_frozen_partitions.TestFrozenPartitions.test_overlap_rejected) ... ok
+test_source_change_rejected (test_frozen_partitions.TestFrozenPartitions.test_source_change_rejected) ... ok
+test_valid_frozen_partitions (test_frozen_partitions.TestFrozenPartitions.test_valid_frozen_partitions) ... ok
+test_unused_parameter_zero_before_clipping_and_noised (test_unused_parameter.TestUnusedParameter.test_unused_parameter_zero_before_clipping_and_noised) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.698s
+
+OK
+
+
+D1_dp_scaling_train_v1
+Exit status: 0
+test_duplicate_rejected (test_dp_optimizer.TestDPCore.test_duplicate_rejected) ... ok
+test_empty_batch_noise_and_accounting (test_dp_optimizer.TestDPCore.test_empty_batch_noise_and_accounting) ... ok
+test_fixed_hu_transform (test_dp_optimizer.TestDPCore.test_fixed_hu_transform) ... ok
+test_joint_clipping (test_dp_optimizer.TestDPCore.test_joint_clipping) ... ok
+test_noise_scale_and_fixed_denominator (test_dp_optimizer.TestDPCore.test_noise_scale_and_fixed_denominator) ... ok
+test_nonempty_step_accounted_once (test_dp_optimizer.TestDPCore.test_nonempty_step_accounted_once) ... ok
+test_per_scan_clipping_not_batch_clipping (test_dp_optimizer.TestDPCore.test_per_scan_clipping_not_batch_clipping) ... ok
+test_poisson_no_duplicates_and_empty_allowed (test_dp_optimizer.TestDPCore.test_poisson_no_duplicates_and_empty_allowed) ... ok
+test_small_gradient_unchanged (test_dp_optimizer.TestDPCore.test_small_gradient_unchanged) ... ok
+test_fixed_schedule (test_frozen_partitions.TestFrozenPartitions.test_fixed_schedule) ... ok
+test_mia_mismatch_rejected (test_frozen_partitions.TestFrozenPartitions.test_mia_mismatch_rejected) ... ok
+test_overlap_rejected (test_frozen_partitions.TestFrozenPartitions.test_overlap_rejected) ... ok
+test_source_change_rejected (test_frozen_partitions.TestFrozenPartitions.test_source_change_rejected) ... ok
+test_valid_frozen_partitions (test_frozen_partitions.TestFrozenPartitions.test_valid_frozen_partitions) ... ok
+test_overlap_rejected (test_scaling.ScalingTests.test_overlap_rejected) ... ok
+test_q_propagates_to_sampling_and_accountant (test_scaling.ScalingTests.test_q_propagates_to_sampling_and_accountant) ... ok
+test_tampered_scan_rejected (test_scaling.ScalingTests.test_tampered_scan_rejected) ... ok
+test_valid_and_frozen_hashes (test_scaling.ScalingTests.test_valid_and_frozen_hashes) ... ok
+test_schedule_rejects_overrun (test_schedule.ScheduleTests.test_schedule_rejects_overrun) ... ok
+test_segmented_lr_schedule (test_schedule.ScheduleTests.test_segmented_lr_schedule) ... ok
+test_unused_parameter_zero_before_clipping_and_noised (test_unused_parameter.TestUnusedParameter.test_unused_parameter_zero_before_clipping_and_noised) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.846s
+
+OK
+
+
+D1_gradient_diagnostic_v1
+Exit status: 0
+test_cancel (test_diagnostic.MetricsTests.test_cancel) ... ok
+test_clipping (test_diagnostic.MetricsTests.test_clipping) ... ok
+test_empty (test_diagnostic.MetricsTests.test_empty) ... ok
+test_fixed_denominator (test_diagnostic.MetricsTests.test_fixed_denominator) ... ok
+test_nonfinite (test_diagnostic.MetricsTests.test_nonfinite) ... ok
+test_summary (test_diagnostic.MetricsTests.test_summary) ... ok
+test_zero (test_diagnostic.MetricsTests.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.004s
+
+OK
+
+
+D1_scaling_prepare_v1
+Exit status: 0
+test_duplicate (test_prepare.Tests.test_duplicate) ... ok
+test_missing (test_prepare.Tests.test_missing) ... ok
+test_nested (test_prepare.Tests.test_nested) ... ok
+test_order_and_exclusions (test_prepare.Tests.test_order_and_exclusions) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK

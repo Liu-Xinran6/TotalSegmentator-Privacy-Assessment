@@ -1,0 +1,20 @@
+[1/3] Building minimal release
+      from [original model directory]/Dataset297_TotalSegmentator_total_3mm_1559subj
+      to   [minimal model directory]/Dataset297_TotalSegmentator_total_3mm_1559subj
+      stripping nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres\fold_0\checkpoint_final.pth (165 MB) ...
+      KEPT (allow-list):
+        nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres\dataset.json
+        nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres\fold_0\checkpoint_final.pth  (164.9 MB -> 66.5 MB; removed keys: optimizer_state, grad_scaler_state, logging, _best_ema, current_epoch)
+        nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres\plans.json
+      DROPPED (not needed to run the model):
+        ._.DS_Store  (4.1 kB)
+        .DS_Store  (6.1 kB)
+        nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres\dataset_fingerprint.json  (232.8 kB)
+        nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres\fold_0\debug.json  (18.8 kB)
+        nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres\fold_0\progress.png  (498.9 kB)
+[2/3] Segmenting example_ct.nii.gz with the ORIGINAL release (usage statistics off; ~1-2 min) ...
+[3/3] Segmenting example_ct.nii.gz with the MINIMAL release (usage statistics off; ~1-2 min) ...
+
+VERIFICATION on example_ct.nii.gz: original release -> 61 structures, 347244 labelled voxels; minimal release -> 61 structures, 347244 labelled voxels
+Voxels that differ: 0 of 1380064 -> IDENTICAL segmentation
+Done.

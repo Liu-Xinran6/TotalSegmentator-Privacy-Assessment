@@ -1,0 +1,6 @@
+Local source generation (no model training), 22 December 2026: PASS
+Source generator executed on a disposable directory containing the exact archive code_torch21 files.
+Generated early_stopping.py, train_early_stopping.py and code_provenance.json matched all three supplied files byte-for-byte.
+Three provided model dependency hashes also match the DP final-experiment MODEL_DEPENDENCIES_SHA256.txt.
+All three validation/selection fixtures match earlier replay archive aggregate records.
+Online training run not repeated and original online-run result summary not supplied.

@@ -1,0 +1,51 @@
+{
+  "provenance": "Historical original audit CSVs and Windows validation log; aggregate derived on 2026-12-22. No new model inference.",
+  "official_task": "Dataset297_TotalSegmentator_total_3mm_1559subj",
+  "validation_input": "official example_ct.nii.gz (not bundled)",
+  "checkpoint_size": {
+    "audit_column_size_kb_actual_unit": "KiB (bytes / 1024, rounded to one decimal)",
+    "original_audit_kib": 161073.5,
+    "minimal_audit_kib": 64927.5,
+    "original_MB_derived_from_rounded_audit": 164.939264,
+    "minimal_MB_derived_from_rounded_audit": 66.48576,
+    "original_MB_reported_in_log": 164.9,
+    "minimal_MB_reported_in_log": 66.5,
+    "reduction_pct_from_rounded_KiB": 59.6908,
+    "exact_byte_sizes_available": false
+  },
+  "reference_scan": {
+    "original_structures": 61,
+    "minimal_structures": 61,
+    "original_labelled_voxels": 347244,
+    "minimal_labelled_voxels": 347244,
+    "total_voxels": 1380064,
+    "differing_voxels": 0
+  },
+  "retained_checkpoint_keys": [
+    "network_weights",
+    "init_args",
+    "trainer_name",
+    "inference_allowed_mirroring_axes"
+  ],
+  "removed_checkpoint_keys_observed": [
+    "optimizer_state",
+    "grad_scaler_state",
+    "logging",
+    "_best_ema",
+    "current_epoch"
+  ],
+  "direct_aggregate_inspection_of_supplied_fingerprint": {
+    "shapes_after_crop_records": 1559,
+    "spacings_records": 1559,
+    "note": "The saved audit per_case field is empty; these counts were independently read from the JSON, not inferred from its audit field. No values or identifiers included."
+  },
+  "provided_config_pairs": {
+    "plans_json_bytewise_identical": true,
+    "dataset_json_bytewise_identical": true,
+    "note": "Pairs of supplied JSON copies match; no official config files packaged."
+  },
+  "synthetic_tests": {
+    "historical_result": "4 passed in 2.73 s",
+    "evidence": "Previously supplied terminal screenshot; original full test execution not repeated in current environment."
+  }
+}

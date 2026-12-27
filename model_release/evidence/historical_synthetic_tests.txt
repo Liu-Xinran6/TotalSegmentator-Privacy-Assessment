@@ -1,0 +1,10 @@
+Transcribed aggregate evidence from supplied screenshot (original screenshot withheld because it includes local paths).
+Original environment: Windows; Python 3.11.17; pytest 9.1.1.
+Command: python -m pytest test_training_privacy_release_review.py -v
+Collected 4 items.
+test_model_release_keeps_weights_but_drops_optimizer_and_logs PASSED
+test_model_release_rejects_case_ids_or_internal_paths PASSED
+test_verification_must_fail_when_segmentation_changes PASSED
+test_audit_csv_example_does_not_expose_another_hosts_private_path PASSED
+4 passed in 2.73s
+Historical evidence, not a local rerun.

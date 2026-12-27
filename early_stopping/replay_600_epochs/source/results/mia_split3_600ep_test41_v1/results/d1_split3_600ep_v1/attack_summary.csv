@@ -1,0 +1,55 @@
+epoch,attack,attacker_needs,auc,auc_ci_lo,auc_ci_hi,tpr_at_fpr5,tpr_at_fpr10,n_members,n_non_members
+250,A1 loss,model + scan + labels,0.759,0.654,0.848,0.373,0.471,51,41
+250,A2 confidence,model + scan,0.556,0.435,0.667,0.078,0.157,51,41
+250,A2 neg. entropy,model + scan,0.558,0.438,0.667,0.098,0.137,51,41
+250,A3 stability,model + scan,0.648,0.535,0.757,0.275,0.294,51,41
+250,A4 momentum cosine,checkpoint incl. optimizer state + scan + labels,0.374,0.26,0.491,0.098,0.137,51,41
+250,A4 baseline: -grad norm,model + scan + labels,0.816,0.723,0.898,0.333,0.392,51,41
+275,A1 loss,model + scan + labels,0.768,0.667,0.857,0.431,0.49,51,41
+275,A2 confidence,model + scan,0.569,0.449,0.68,0.098,0.137,51,41
+275,A2 neg. entropy,model + scan,0.575,0.453,0.683,0.118,0.157,51,41
+275,A3 stability,model + scan,0.615,0.5,0.729,0.196,0.235,51,41
+275,A4 momentum cosine,checkpoint incl. optimizer state + scan + labels,0.506,0.385,0.624,0.02,0.059,51,41
+275,A4 baseline: -grad norm,model + scan + labels,0.858,0.772,0.938,0.314,0.353,51,41
+300,A1 loss,model + scan + labels,0.768,0.669,0.857,0.412,0.471,51,41
+300,A2 confidence,model + scan,0.571,0.454,0.678,0.118,0.157,51,41
+300,A2 neg. entropy,model + scan,0.568,0.45,0.676,0.118,0.157,51,41
+300,A3 stability,model + scan,0.626,0.517,0.739,0.196,0.275,51,41
+300,A4 momentum cosine,checkpoint incl. optimizer state + scan + labels,0.441,0.328,0.564,0.059,0.078,51,41
+300,A4 baseline: -grad norm,model + scan + labels,0.815,0.725,0.903,0.196,0.471,51,41
+350,A1 loss,model + scan + labels,0.784,0.683,0.873,0.412,0.49,51,41
+350,A2 confidence,model + scan,0.586,0.466,0.692,0.157,0.157,51,41
+350,A2 neg. entropy,model + scan,0.591,0.471,0.695,0.157,0.157,51,41
+350,A3 stability,model + scan,0.637,0.519,0.748,0.235,0.333,51,41
+350,A4 momentum cosine,checkpoint incl. optimizer state + scan + labels,0.422,0.313,0.544,0.039,0.098,51,41
+350,A4 baseline: -grad norm,model + scan + labels,0.85,0.762,0.932,0.275,0.51,51,41
+400,A1 loss,model + scan + labels,0.805,0.71,0.887,0.451,0.529,51,41
+400,A2 confidence,model + scan,0.597,0.474,0.701,0.098,0.176,51,41
+400,A2 neg. entropy,model + scan,0.598,0.476,0.704,0.098,0.176,51,41
+400,A3 stability,model + scan,0.626,0.512,0.734,0.255,0.275,51,41
+400,A4 momentum cosine,checkpoint incl. optimizer state + scan + labels,0.341,0.237,0.455,0.059,0.059,51,41
+400,A4 baseline: -grad norm,model + scan + labels,0.908,0.842,0.965,0.49,0.627,51,41
+450,A1 loss,model + scan + labels,0.813,0.72,0.899,0.549,0.569,51,41
+450,A2 confidence,model + scan,0.595,0.475,0.702,0.118,0.176,51,41
+450,A2 neg. entropy,model + scan,0.61,0.484,0.711,0.098,0.176,51,41
+450,A3 stability,model + scan,0.63,0.51,0.737,0.275,0.314,51,41
+450,A4 momentum cosine,checkpoint incl. optimizer state + scan + labels,0.719,0.61,0.824,0.137,0.294,51,41
+450,A4 baseline: -grad norm,model + scan + labels,0.907,0.843,0.957,0.608,0.706,51,41
+500,A1 loss,model + scan + labels,0.824,0.732,0.907,0.529,0.529,51,41
+500,A2 confidence,model + scan,0.601,0.483,0.706,0.098,0.176,51,41
+500,A2 neg. entropy,model + scan,0.608,0.488,0.713,0.157,0.157,51,41
+500,A3 stability,model + scan,0.648,0.537,0.754,0.216,0.314,51,41
+500,A4 momentum cosine,checkpoint incl. optimizer state + scan + labels,0.474,0.352,0.595,0.078,0.137,51,41
+500,A4 baseline: -grad norm,model + scan + labels,0.919,0.854,0.973,0.569,0.882,51,41
+550,A1 loss,model + scan + labels,0.826,0.734,0.907,0.529,0.608,51,41
+550,A2 confidence,model + scan,0.619,0.499,0.722,0.137,0.255,51,41
+550,A2 neg. entropy,model + scan,0.632,0.514,0.733,0.118,0.235,51,41
+550,A3 stability,model + scan,0.667,0.558,0.773,0.314,0.314,51,41
+550,A4 momentum cosine,checkpoint incl. optimizer state + scan + labels,0.166,0.088,0.253,0.0,0.0,51,41
+550,A4 baseline: -grad norm,model + scan + labels,0.893,0.825,0.948,0.51,0.725,51,41
+600,A1 loss,model + scan + labels,0.845,0.756,0.921,0.569,0.667,51,41
+600,A2 confidence,model + scan,0.615,0.495,0.718,0.137,0.176,51,41
+600,A2 neg. entropy,model + scan,0.62,0.503,0.723,0.098,0.216,51,41
+600,A3 stability,model + scan,0.655,0.545,0.763,0.314,0.314,51,41
+600,A4 momentum cosine,checkpoint incl. optimizer state + scan + labels,0.822,0.734,0.905,0.529,0.569,51,41
+600,A4 baseline: -grad norm,model + scan + labels,0.989,0.973,0.999,0.961,0.98,51,41

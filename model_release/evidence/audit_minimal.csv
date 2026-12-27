@@ -1,0 +1,4 @@
+file,size_kb,needed,case_ids,host_user,abs_paths,path_example,timestamps,per_case,optimizer,curves,patient_data
+nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres/dataset.json,3.7,yes,0,,0,,0,,,,
+nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres/fold_0/checkpoint_final.pth,64927.5,yes,0,,0,,0,,,,
+nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres/plans.json,6.9,yes,0,,0,,0,,,,

@@ -1,0 +1,4 @@
+split,validation_scans,checkpoint_interval_epochs,min_delta,patience_checks,max_epoch,selected_epoch,triggered
+Split 1,10,25,0.005,3,300,300,false
+Split 2,10,25,0.005,3,300,300,false
+Split 3,10,25,0.005,3,300,300,false

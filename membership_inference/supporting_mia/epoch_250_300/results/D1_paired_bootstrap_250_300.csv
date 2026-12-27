@@ -1,0 +1,12 @@
+split,metric,delta_300_minus_250,bootstrap_95ci_lower,bootstrap_95ci_upper,resamples,note
+Split 1,loss,0.0273,0.0096,0.0502,3000,paired within split; exploratory comparison
+Split 1,grad,0.0780,0.0301,0.1358,3000,paired within split; exploratory comparison
+Split 1,test_dice,0.0098,0.0052,0.0153,5000,paired within split; exploratory comparison
+Split 1,member_dice,0.0280,0.0195,0.0385,5000,paired within split; exploratory comparison
+Split 2,loss,0.0373,0.0172,0.0607,3000,paired within split; exploratory comparison
+Split 2,grad,0.1315,0.0727,0.1980,3000,paired within split; exploratory comparison
+Split 2,test_dice,0.0043,-0.0002,0.0090,5000,paired within split; exploratory comparison
+Split 3,loss,0.0191,0.0010,0.0407,3000,paired within split; exploratory comparison
+Split 3,grad,0.0746,0.0320,0.1210,3000,paired within split; exploratory comparison
+Split 3,test_dice,0.0098,0.0052,0.0151,5000,paired within split; exploratory comparison
+Split 3,member_dice,0.0172,0.0113,0.0234,5000,paired within split; exploratory comparison

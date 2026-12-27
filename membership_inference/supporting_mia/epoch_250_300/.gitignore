@@ -1,0 +1,53 @@
+# Protect sensitive medical research files from accidental inclusion.
+# A .gitignore does NOT erase already-committed files from Git history.
+
+# Patient images, DICOM/NIfTI, preprocessed arrays and archives
+*.npz
+*.npy
+*.dcm
+*.nii
+*.nii.gz
+*.nrrd
+*.mha
+*.mhd
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# Checkpoints and intermediate model artifacts
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+checkpoints/
+runs/
+
+# Sensitive membership and protocol inputs
+bundle/
+protocol_split*/
+raw_data/
+private_data/
+private_results/
+per_scan_scores.csv
+trained_on.json
+mia_splits/
+
+# Private HPC artifacts and credentials
+evidence/
+logs/
+*.log
+*.pem
+*.key
+*.p12
+.env
+.env.*
+
+# Caches and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

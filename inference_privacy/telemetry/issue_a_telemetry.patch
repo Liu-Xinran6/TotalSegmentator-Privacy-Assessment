@@ -1,0 +1,41 @@
+diff --git a/totalsegmentator/config.py b/totalsegmentator/config.py
+index 93b4b20..222dd90 100644
+--- a/totalsegmentator/config.py
++++ b/totalsegmentator/config.py
+@@ -64,7 +64,7 @@ def setup_totalseg(totalseg_id=None):
+             totalseg_id = "totalseg_" + ''.join(random.Random().choices(string.ascii_uppercase + string.digits, k=8))
+         config = {
+             "totalseg_id": totalseg_id,
+-            "send_usage_stats": True,
++            "send_usage_stats": False,
+             "prediction_counter": 0
+         }
+         with open(totalseg_config_file, "w") as f:
+@@ -231,8 +231,7 @@ def send_usage_stats(config, params):
+             st = time.time()
+             url = "https://stats.totalsegmentator.com:443/"
+             r = requests.post(url + "log_totalseg_run",
+-                              json={"totalseg_id": config["totalseg_id"],
+-                                    "prediction_counter": config["prediction_counter"],
++                              json={
+                                     "task": params["task"],
+                                     "fast": params["fast"],
+                                     "preview": params["preview"],
+@@ -245,7 +244,7 @@ def send_usage_stats(config, params):
+                                     "version": get_version(),
+                                     "python_version": sys.version,
+                                     "cuda_available": torch.cuda.is_available(),
+-                                    "license_number": license_number
++                                    
+                                     }, timeout=5)
+             # if r.ok:
+             #     print(f"status: {r.json()['status']}")
+@@ -266,7 +265,7 @@ def send_usage_stats_application(application_name):
+             st = time.time()
+             url = "https://stats.totalsegmentator.com:443/"
+             r = requests.post(url + "log_totalseg_application_run",
+-                              json={"totalseg_id": config["totalseg_id"],
++                              json={
+                                     "application": application_name,
+                                     "platform": platform.system(),
+                                     "machine": platform.machine(),

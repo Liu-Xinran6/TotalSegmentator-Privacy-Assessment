@@ -1,0 +1,9 @@
+file,size_kb,needed,case_ids,host_user,abs_paths,path_example,timestamps,per_case,optimizer,curves,patient_data
+._.DS_Store,4.0,no,0,,0,,0,,,,
+.DS_Store,6.0,no,0,,0,,0,,,,
+nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres/dataset.json,3.7,yes,0,,0,,0,,,,
+nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres/dataset_fingerprint.json,227.4,no,0,,0,,0,,,,
+nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres/fold_0/checkpoint_final.pth,161073.5,yes,0,,0,,2,,yes,yes,
+nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres/fold_0/debug.json,18.3,no,0,hostname,5,<absolute-path>,1,,,,
+nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres/fold_0/progress.png,487.2,no,0,,0,,0,,,yes,
+nnUNetTrainer_4000epochs_NoMirroring__nnUNetPlans__3d_fullres/plans.json,6.9,yes,0,,0,,0,,,,

@@ -1,0 +1,7 @@
+# Reproduction dependencies; exact historical torch/TotalSegmentator versions not recorded.
+# Install compatible versions in an isolated environment; official inference also requires a working TotalSegmentator installation.
+numpy
+pandas
+pytest
+torch
+nibabel
